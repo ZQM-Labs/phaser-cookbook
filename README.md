@@ -35,7 +35,22 @@ Web game developers building playable browser games, especially map-based and qu
 - Python 3 or another static file server for the first-scene example
 - Phaser 3.90.0 CDN access for the demo; production projects should use a reviewed, pinned local dependency and their normal content-security policy
 
-## Patterns
+## Quickstart
+
+From the repository root:
+
+```sh
+python -m http.server 8000
+```
+
+Open `http://localhost:8000/examples/01-scene-setup/`. Click or tap the game area, or press Enter or Space. For static contract checks:
+
+```sh
+cd examples/01-scene-setup
+npm test
+```
+
+## Examples / Patterns
 
 ### 01 — First playable scene (implemented)
 
@@ -52,21 +67,6 @@ Touch and mouse input that remains usable across phone and desktop viewports.
 ### 04 — Asset pipeline (planned)
 
 Asset loading, caching, versioning, and reproducible web delivery.
-
-## Quickstart
-
-From the repository root:
-
-```sh
-python -m http.server 8000
-```
-
-Open `http://localhost:8000/examples/01-scene-setup/`. Click or tap the game area, or press Enter or Space. For static contract checks:
-
-```sh
-cd examples/01-scene-setup
-npm test
-```
 
 ## Repository layout
 
@@ -102,9 +102,6 @@ phaser-cookbook/
 3. Add a cache/versioning recipe for game assets and offline updates.
 4. Expand browser smoke coverage when a stable browser test environment is available.
 
-## Contributing
-
-Each pattern should include a runnable example, exact test commands, tested versions, known limitations, and keyboard/touch considerations. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 ## Validation
 
 The `examples.yml` workflow runs Node.js 20 contract tests in `examples/01-scene-setup`. The tests cover the example's static/runtime state contract; they do not launch a real browser, validate rendering across devices, measure touch targets on physical hardware, or test production CDN/CSP behavior. The repository's own quality bar requires keyboard/touch alternatives and DOM-visible instructions/state; keep those separate from canvas-only assertions.
@@ -134,6 +131,10 @@ Do not put secrets, purchase state, entitlements, or trusted scores in browser c
 ## Maintenance
 
 Maintained independently by ZQM Labs. The first-scene demo targets Phaser 3.90.0 via CDN and Node.js 20 for contract tests. Recheck the CDN version and browser behavior before updating examples. The remaining sprite-animation, mobile-input, and asset-pipeline patterns are planned, not implemented.
+
+## Contributing
+
+Each pattern should include a runnable example, exact test commands, tested versions, known limitations, and keyboard/touch considerations. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
