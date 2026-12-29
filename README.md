@@ -1,4 +1,4 @@
-# Phaser Cookbook
+# Phaser Cookbook — build touch-friendly browser-game scenes and interactions
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -11,9 +11,11 @@
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+## Purpose and scope
+
 A **Phaser cookbook** for browser-game scenes, sprites, input, and asset pipelines. Patterns target small, touch-friendly web games and quest-style experiences. Examples should be runnable, version-aware, and honest about what has and has not been tested.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public — first scene example and static contract tests added. The pattern list distinguishes implemented content from planned work.
 
@@ -51,7 +53,7 @@ Touch and mouse input that remains usable across phone and desktop viewports.
 
 Asset loading, caching, versioning, and reproducible web delivery.
 
-## Quick start
+## Quickstart
 
 From the repository root:
 
@@ -103,3 +105,36 @@ phaser-cookbook/
 ## Contributing
 
 Each pattern should include a runnable example, exact test commands, tested versions, known limitations, and keyboard/touch considerations. Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
+## Validation
+
+The `examples.yml` workflow runs Node.js 20 contract tests in `examples/01-scene-setup`. The tests cover the example's static/runtime state contract; they do not launch a real browser, validate rendering across devices, measure touch targets on physical hardware, or test production CDN/CSP behavior. The repository's own quality bar requires keyboard/touch alternatives and DOM-visible instructions/state; keep those separate from canvas-only assertions.
+
+## Coordinate reference systems and spatial semantics
+
+The first Phaser scene is a browser-game scene and does not process geographic coordinates. No CRS/SRID or geospatial units apply. If a future example uses real-world maps or geofences, keep geographic coordinates separate from screen pixels and game-world coordinates, and document CRS, axis order, units, projection, and precision at each conversion boundary.
+
+## Data provenance and licensing
+
+The first scene uses a Phaser 3.90.0 CDN dependency for the demo and no authoritative geographic dataset. Keep CDN/library licensing and version provenance explicit; production projects should use a reviewed, pinned local dependency and their own content-security policy as the existing prerequisite states. Any art/audio fixtures should record origin, license, and modification history. Repository code is MIT-licensed; Phaser and external assets retain their own terms.
+
+## Performance and operational limits
+
+The current contract tests do not benchmark frame rate, asset loading, memory, mobile GPU behavior, or large scene performance. The browser example's CDN path is suitable for demonstration, not a deployment recommendation. Profile representative devices and network conditions before claiming smoothness or offline behavior. Planned animation, input, and asset-pipeline patterns remain planned until implemented and tested.
+
+## Security
+
+Do not put secrets, purchase state, entitlements, or trusted scores in browser code. Treat all client-side input and state as user-controlled; authoritative purchase, entitlement, and score decisions belong on a trusted server. Review CDN dependencies, pin production assets, and set a content-security policy appropriate to the chosen delivery path. Keep important instructions and state available in the DOM, not only on the canvas.
+
+## Relationships
+
+- **Quest content format:** [quest-authoring](https://github.com/ZQM-Labs/quest-authoring) defines quest-pack format and authoring tools; a passing pack validator does not prove player compatibility.
+- **Player runtime:** [quest-player](https://github.com/ZQM-Labs/quest-player) is the browser player application; this cookbook is an independent Phaser learning resource, not a dependency of that player.
+- **Game map content:** [Tiled cookbook](https://github.com/ZQM-Labs/tiled-cookbook) documents map authoring; no Phaser importer is established here.
+
+## Maintenance
+
+Maintained independently by ZQM Labs. The first-scene demo targets Phaser 3.90.0 via CDN and Node.js 20 for contract tests. Recheck the CDN version and browser behavior before updating examples. The remaining sprite-animation, mobile-input, and asset-pipeline patterns are planned, not implemented.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Phaser and external assets retain their own terms.
