@@ -50,6 +50,10 @@ cd examples/01-scene-setup
 npm test
 ```
 
+## Guides
+
+- [Scene lifecycle, input, and delivery](docs/scene-lifecycle-input-and-delivery.md) — state ownership across scene transitions, keyboard/touch/DOM input, pinned dependencies, caching, and validation.
+
 ## Examples / Patterns
 
 ### 01 — First playable scene (implemented)
